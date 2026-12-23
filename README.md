@@ -9,3 +9,9 @@ Analityk wybiera MSFT, otwiera raport roczny i pyta po polsku „Jak zmieniła s
 [Plan wdrożenia i kryteria odbioru](PLAN.md)
 
 [Stos technologiczny i architektura](ARCHITEKTURA.md) · [Zadania implementacyjne](https://github.com/devTomaszStoklosa/market-lens/issues/1)
+
+## Projekt UX/UI
+
+[Makieta i procedura porównania 1:1](design/README.md) · [Telefon](design/390.png) · [Źródło](design/source.png)
+
+![Terminal Market Lens](design/1440.png)

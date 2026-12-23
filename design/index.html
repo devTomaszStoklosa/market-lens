@@ -1,0 +1,32 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Market Lens · MSFT · Prototyp</title><link rel="stylesheet" href="style.css">
+<header><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="var(--green)" stroke-width="3"><circle cx="13" cy="13" r="11"/><path d="M21 21l9 9M6 16l5-6 4 4 5-6"/></svg><strong>Market Lens</strong><small>TERMINAL</small><span class="push"></span><small>Dane demonstracyjne</small><span class="online">●　Tryb lokalny</span></header>
+<div id="layout">
+<aside><label class="search"><i data-i="search"></i><input placeholder="Szukaj spółki" aria-label="Szukaj spółki"><kbd>/</kbd></label><h3>Obserwowane <small>7</small></h3><div id="stocks"></div><p id="empty" hidden>Brak wyników</p></aside>
+<main>
+<div class="row"><div id="ms"></div><div><h1>Microsoft Corporation</h1><span>MSFT　·　NASDAQ　·　USD</span></div><button class="push" id="star" aria-label="Obserwuj MSFT" aria-pressed="true">★</button></div>
+<section>
+<div class="row price"><b>428,15</b> USD <em>+1,24%</em><span>+5,24 dziś</span></div>
+<div class="row tools"><div id="ranges"></div><label class="push"><input type="checkbox" checked id="events"> Raporty SEC</label></div>
+<div id="plot"></div>
+<footer>CSV · USD · Kurs zamknięcia<span class="push">30.08.2024</span></footer></section>
+<section><div class="row"><h2>Wyniki finansowe</h2><span class="push">Roczne · mln USD</span></div>
+<table><thead><tr><th>Wskaźnik<th>FY 2023<th>FY 2024<th>Zmiana r/r<tbody>
+<tr><td>Przychody<td>211 915<td>245 122<td>+15,7%
+<tr><td>Wynik operacyjny<td>88 523<td>109 433<td>+23,6%
+<tr><td>Marża operacyjna<td>41,8%<td>44,6%<td>+2,9 p.p.</table>
+<footer>SEC EDGAR · XBRL<span class="push">30.07.2024</span></footer></section>
+</main>
+<article><div class="row"><i data-i="spark"></i><h2>Asystent analizy</h2></div>
+<details open><summary>Dokumenty <small id="count">2</small></summary>
+<label><input type="checkbox" checked><i data-i="file"></i>10-K · FY 2024<span class="push">30.07.2024</span></label>
+<label><input type="checkbox" checked><i data-i="file"></i>10-K · FY 2023<span class="push">27.07.2023</span></label>
+<button id="pdf">＋　Dodaj PDF</button></details>
+<div id="thread"><div class="question">Jak zmieniła się marża operacyjna rok do roku i co zarząd mówi o kosztach?</div>
+<div class="row bot"><i data-i="spark"></i>Market Lens</div>
+<div id="answer">Marża operacyjna wzrosła z <b>41,8%</b> do <b>44,6%</b>, czyli o <strong>2,9 p.p.</strong> po zaokrągleniu różnicy. <button class="cite" onclick="report(8)">1</button>
+<details><summary>Pokaż obliczenia</summary>100 × (109 433 / 245 122 − 88 523 / 211 915) ≈ 2,9 p.p.</details>
+Zarząd wskazuje na wzrost kosztów operacyjnych związany m.in. z przejęciem Activision Blizzard. <button class="cite" onclick="report(7)">2</button></div>
+<button id="export"><i data-i="download"></i>Eksportuj do Markdown</button></div>
+<form><textarea aria-label="Pytanie" placeholder="Zapytaj o dokumenty…"></textarea><div class="row"><span id="scope">2 dokumenty</span><button class="push" aria-label="Wyślij">↑</button></div></form></article></div>
+<dialog><button style="float:right" onclick="this.parentNode.close()" aria-label="Zamknij">✕</button><div id="content"></div></dialog>
+<script src="demo.js"></script></html>
