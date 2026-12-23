@@ -1,0 +1,9 @@
+# Market Lens
+
+Plan lokalnego terminala do analizy amerykańskich spółek giełdowych, inspirowany [wpisem @rvaniaaaa](https://x.com/rvaniaaaa/status/2135500112646263200). Repozytorium zawiera dokumentację przed rozpoczęciem implementacji.
+
+## Pierwsza analiza
+
+Analityk wybiera MSFT, otwiera raport roczny i pyta po polsku „Jak zmieniła się marża operacyjna rok do roku i co zarząd mówi o kosztach?”. Terminal zestawia dwa lata obrotowe, pokazuje obliczenia i otwiera cytowany fragment raportu. Na wykresie kursu zaznacza dzień publikacji. Analityk może dołączyć własny PDF i sprawdzić, czy jego tezy znajdują potwierdzenie w raporcie.
+
+[Plan wdrożenia i kryteria odbioru](PLAN.md)
