@@ -42,7 +42,8 @@ def merge(pr, sha, number):
                 and all(c["conclusion"] in ("success", "neutral", "skipped") for c in checks)
                 and (not statuses["total_count"] or statuses["state"] == "success")
                 and not any(r["state"] == "CHANGES_REQUESTED" for r in api(f"pulls/{pr}/reviews"))):
-            run("gh", "pr", "merge", str(pr), "--squash", "--match-head-commit", sha)
+            run("gh", "api", "-X", "PUT", f"repos/{REPO}/pulls/{pr}/merge",
+                "-f", "merge_method=squash", "-f", f"sha={sha}")
             for _ in range(12):
                 if api(f"pulls/{pr}")["merged_at"] and api(f"issues/{number}")["state"] == "closed":
                     print(f"Scalono PR #{pr}, zamknięto #{number}")
@@ -73,11 +74,12 @@ def main():
     sha = run("git", "rev-parse", "HEAD")
     run("git", "push", "--force-with-lease=refs/heads/" + branch + ":", "origin",
         f"HEAD:refs/heads/{branch}")
-    url = run("gh", "pr", "create", "--repo", REPO, "--head", branch, "--base", "main",
-              "--title", title, "--body", f"{report[7:]}\n\nCloses #{n}")
-    print(url)
+    pr = run("gh", "api", f"repos/{REPO}/pulls", "-f", f"head={branch}",
+             "-f", "base=main", "-f", f"title={title}", "-f",
+             f"body={report[7:]}\n\nCloses #{n}", "--jq", ".number")
+    print(f"https://github.com/{REPO}/pull/{pr}")
     time.sleep(20)
-    merge(int(url.split("/")[-1]), sha, n)
+    merge(int(pr), sha, n)
 
 
 if __name__ == "__main__":

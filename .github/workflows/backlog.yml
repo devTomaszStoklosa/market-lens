@@ -141,4 +141,4 @@ jobs:
       - if: steps.plan.outputs.state == 'done'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow disable backlog.yml
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/backlog.yml/disable"
