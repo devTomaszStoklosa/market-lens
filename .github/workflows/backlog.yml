@@ -1,5 +1,8 @@
 name: Market Lens backlog
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/backlog.yml', '.github/backlog/**']
   schedule:
     - cron: '0 * * * *'
   workflow_dispatch:
@@ -25,25 +28,29 @@ jobs:
     timeout-minutes: 45
     outputs:
       state: ${{ steps.plan.outputs.state }}
+      ready: ${{ steps.key.outputs.ready }}
       number: ${{ steps.plan.outputs.number }}
       updated: ${{ steps.plan.outputs.updated }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - run: python -m unittest discover -s .github/backlog
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python .github/backlog/plan.py
-      - name: Sprawdź dostępność klucza
+        run: python .github/backlog/plan.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - id: key
+        name: Sprawdź dostępność klucza
         if: steps.plan.outputs.state == 'work'
         env:
           HAS_KEY: ${{ secrets.OPENAI_API_KEY != '' }}
         run: |
-          echo "OPENAI_API_KEY ustawiony: $HAS_KEY"
-          if [[ "$HAS_KEY" != true && "${{ inputs.dry_run }}" != true ]]; then exit 1; fi
+          echo "OPENAI_API_KEY ustawiony: $HAS_KEY" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "ready=$HAS_KEY" >> "$GITHUB_OUTPUT"
       - uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11
-        if: steps.plan.outputs.state == 'work' && !inputs.dry_run
+        if: steps.key.outputs.ready == 'true' && github.event_name != 'push' && !inputs.dry_run
         with:
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
           prompt-file: ${{ runner.temp }}/task.txt
@@ -51,7 +58,7 @@ jobs:
           sandbox: workspace-write
           safety-strategy: drop-sudo
       - name: Zapisz poprawkę
-        if: steps.plan.outputs.state == 'work' && !inputs.dry_run
+        if: steps.key.outputs.ready == 'true' && github.event_name != 'push' && !inputs.dry_run
         run: |
           grep -qx GOTOWE <(head -1 "$RUNNER_TEMP/report.txt")
           git add -A
@@ -59,7 +66,7 @@ jobs:
           git diff --cached --binary > "$RUNNER_TEMP/changes.patch"
           test -s "$RUNNER_TEMP/changes.patch"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: steps.plan.outputs.state == 'work' && !inputs.dry_run
+        if: steps.key.outputs.ready == 'true' && github.event_name != 'push' && !inputs.dry_run
         with:
           name: changes
           retention-days: 1
@@ -68,7 +75,7 @@ jobs:
             ${{ runner.temp }}/report.txt
   test:
     needs: work
-    if: needs.work.outputs.state == 'work' && !inputs.dry_run
+    if: needs.work.outputs.ready == 'true' && github.event_name != 'push' && !inputs.dry_run
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -114,7 +121,7 @@ jobs:
   finish:
     needs: [work, publish]
     if: >-
-      always() && !inputs.dry_run && needs.work.result == 'success' &&
+      always() && github.event_name != 'push' && !inputs.dry_run && needs.work.result == 'success' &&
       (needs.work.outputs.state == 'done' || needs.publish.result == 'success')
     runs-on: ubuntu-latest
     permissions:
@@ -129,7 +136,8 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python .github/backlog/plan.py
+        run: python .github/backlog/plan.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
       - if: steps.plan.outputs.state == 'done'
         env:
           GH_TOKEN: ${{ github.token }}
