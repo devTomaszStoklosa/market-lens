@@ -12,7 +12,7 @@ Stan na 26 grudnia 2026 r. dla wersji 0.1.0 po [#5](https://github.com/devTomasz
 
 ## Zależności aplikacji
 
-Wykaz obejmuje również testowy pakiet DuckDB. Zawiera wszystkie zewnętrzne pakiety z [uv.lock](uv.lock). Linki prowadzą do konkretnych wydań. Licencje główne ustalono z METADATA oraz plików licencyjnych instalacji na Linux x86-64, Python 3.12. Dla Jinja2 i itsdangerous potwierdzono trzy klauzule w LICENSE.txt. Licencje składników wewnętrznych wymagają osobnego sprawdzenia dla każdej platformy.
+Wykaz obejmuje DuckDB używany przez aplikację i wszystkie zewnętrzne pakiety z [uv.lock](uv.lock). Linki prowadzą do konkretnych wydań. Licencje główne ustalono z METADATA oraz plików licencyjnych instalacji na Linux x86-64, Python 3.12. Dla Jinja2 i itsdangerous potwierdzono trzy klauzule w LICENSE.txt. Licencje składników wewnętrznych wymagają osobnego sprawdzenia dla każdej platformy.
 
 | Pakiet | Wersja | Licencja główna |
 |---|---|---|

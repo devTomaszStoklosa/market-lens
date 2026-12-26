@@ -15,6 +15,14 @@ Otwórz http://127.0.0.1:8501. Serwer nasłuchuje na interfejsie lokalnym. Zatrz
 
 Opcjonalnie skopiuj [.env.example](.env.example) do nowego pliku `.env` i uzupełnij wybrane pola. Zmienne środowiskowe mają pierwszeństwo. Po zmianie uruchom aplikację ponownie. Ekran pokazuje obecność ustawień, nie sprawdza działania usług. Dane trzymaj w `data/` albo poza repozytorium. Nie publikuj pliku `.env`, danych ani logów.
 
+### Lokalna baza
+
+Przy pierwszym uruchomieniu aplikacja tworzy `market_lens.duckdb` w katalogu `MARKET_LENS_DATA_DIR` (domyślnie `data/`). Proces Streamlit współdzieli jeden magazyn na katalog. Nie otwieraj tego samego pliku w drugiej instancji aplikacji. Przed aktualizacją zatrzymaj aplikację i wykonaj kopię katalogu danych.
+
+Moduł [storage](src/market_lens/storage/) stosuje kolejne pliki SQL z katalogu `migrations` i zapisuje numery w `schema_migrations`. Dodawaj nowe migracje z kolejnym numerem, bez edycji wykonanych skryptów. Błąd wycofuje całą aktualizację.
+
+Adapter przygotowuje partię poza transakcją. `store.save_prices(series, prices)` zwraca Future. Dopiero pomyślny powrót z `future.result()` potwierdza zatwierdzenie. Widoki i narzędzia agenta pobierają ostatnio zatwierdzone ceny przez `store.get_prices(series, start, end)` z obiema datami włącznie. Rewizja chroni dany dzień przed nadpisaniem starszą wersją. Własny magazyn poza Streamlit zamknij przez `store.close()`, aby poczekać na kolejkę. Oczekujące zadania są w pamięci procesu. Odzyskiwanie importów po przerwaniu procesu opisuje [#46](https://github.com/devTomaszStoklosa/market-lens/issues/46).
+
 ### Sprawdzenie po instalacji
 
 ```sh

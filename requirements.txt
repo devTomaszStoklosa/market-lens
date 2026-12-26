@@ -21,6 +21,7 @@ click==8.5.1
     #   streamlit
     #   uvicorn
 duckdb==2.0.1
+    # via market-lens
 h11==0.16.0
     # via uvicorn
 idna==3.22
