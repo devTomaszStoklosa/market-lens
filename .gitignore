@@ -3,3 +3,8 @@
 data/
 *.duckdb*
 __pycache__/
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.log
+.pytest_cache/
