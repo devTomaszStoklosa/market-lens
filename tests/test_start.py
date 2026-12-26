@@ -22,6 +22,19 @@ class StartupTest(unittest.TestCase):
         return app.get("iframe")[0].proto.srcdoc
 
     @patch.dict(os.environ, {}, clear=True)
+    def test_rerun_reuses_store(self):
+        from market_lens.storage import Store
+        with TemporaryDirectory() as tmp, chdir(tmp), patch(
+            "market_lens.storage.Store.__init__", autospec=True, side_effect=Store.__init__
+        ) as initialize:
+            app = AppTest.from_file(str(ROOT / "src/app.py")).run()
+            self.assertFalse(app.exception)
+            self.assertTrue(Path("data/market_lens.duckdb").is_file())
+            app.run()
+            self.assertFalse(app.exception)
+            initialize.assert_called_once()
+
+    @patch.dict(os.environ, {}, clear=True)
     def test_offline_without_credentials(self):
         with TemporaryDirectory() as tmp, chdir(tmp):
             page = self.run_page()

@@ -10,7 +10,7 @@
 |---|---|---|---|
 | config | Python 3.12, uv, pydantic-settings | Sprawdzić wspólne rozwiązanie zależności na sprzęcie pilotażu, zapisać uv.lock i wersję Pythona. Klucze ze środowiska. | #5–6 |
 | ui | Streamlit, Plotly | Nasłuch na 127.0.0.1. Stan wyboru w sesji. Zdarzenie wykresu przekazuje ID zgłoszenia, także poza sesją giełdową. | #9–11, #14, #18, #20, #24, #29 |
-| storage | DuckDB, numerowane migracje SQL, queue.Queue | Jeden wątek zapisujący, osobne połączenie odczytu na wątek. Tylko repozytoria wykonują SQL. | #8, #46 |
+| storage | DuckDB, numerowane migracje SQL, ThreadPoolExecutor(max_workers=1) | Jeden wątek zapisujący, osobne połączenie odczytu na wątek. Tylko repozytoria wykonują SQL. | #8, #46 |
 | prices | OpenBB z jednym adapterem lub CSV | Jeden kontrakt dla obu źródeł. Wybór po sprawdzeniu praw do przechowywania i kosztów. | #2, #12–13 |
 | filings | edgartools | Identyfikacja klienta SEC, limit zapytań, cache i ograniczone ponowienia po 429 z uwzględnieniem Retry-After. | #3, #15–16, #19 |
 | finance | Decimal i parametryzowany SQL | Porównanie okresów i marża w jednym serwisie. Zaokrąglenie dopiero do prezentacji. | #17–18 |
