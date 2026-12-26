@@ -92,11 +92,9 @@ jobs:
           git apply --index "$RUNNER_TEMP/result/changes.patch"
           git diff --cached --check
           python -m compileall -q .
-          if test -f requirements.txt; then python -m pip install -r requirements.txt; fi
-          if test -d tests; then
-            python -m pip install pytest
-            python -m pytest -q
-          fi
+          python -m pip install uv==0.13.15
+          uv sync --locked
+          uv run --offline --locked python scripts/run_offline.py
   publish:
     needs: [work, test]
     runs-on: ubuntu-latest

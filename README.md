@@ -18,8 +18,14 @@ Opcjonalnie skopiuj [.env.example](.env.example) do nowego pliku `.env` i uzupe�
 ### Sprawdzenie po instalacji
 
 ```sh
-uv run --offline --locked python -m unittest discover -s tests
+uv run --offline --locked python scripts/run_offline.py
 ```
+
+Po instalacji przez `uv sync --locked` ta sama komenda sprawdza aplikację i automatyzację backlogu lokalnie oraz w [CI dla PR](.github/workflows/offline.yml). Instalacja może wymagać sieci. Testy działają w tymczasowym katalogu, z wyczyszczonym środowiskiem i blokadą typowych połączeń przez gniazda Pythona. Test DuckDB korzysta z osobnego pliku i fikcyjnego dostawcy cen. Blokada nie izoluje kodu natywnego ani procesów potomnych.
+
+Aby sprawdzić raportowanie błędu, dodaj `--probe-failure` do komendy. Uruchomi się tylko kontrolowany przypadek `FailureProbe.test_controlled_failure` z kodem wyjścia 1. Raport pomija treść wyjątków i standardowe wyjście testów. Używaj stałych nazw przypadków bez danych użytkownika.
+
+Próby z rzeczywistymi danymi lub modelem uruchamiaj osobno, poza katalogami testów, zgodnie z [CENY.md](CENY.md) i [EDGAR.md](EDGAR.md). CI nie wymaga kluczy ani Ollamy.
 
 Osobno można uruchomić makietę MSFT w Streamlit przez `uv run --offline --locked streamlit run tests/visual_demo.py` i wykonać [porównanie wizualne](design/README.md). Dane makiety nie trafiają do aplikacji.
 

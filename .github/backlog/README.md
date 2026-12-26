@@ -22,8 +22,8 @@ generować koszty. Aby zatrzymać wykonania, użyj Disable workflow.
 Codex pracuje w izolacji. Nie ma gwarancji dostępności lokalnych usług,
 Ollama ani danych pilotażowych na runnerze GitHub. W razie braku dowodów
 nie powinien deklarować sukcesu. Drugi runner sprawdza poprawkę, składnię
-Pythona i uruchamia pytest, jeśli istnieje katalog tests. Bez niego testy
-funkcjonalne zależą od pracy Codex. Nie dodawaj prywatnych danych do repo.
+Pythona i uruchamia ten sam zestaw testów offline co workflow pull requestów.
+Nie dodawaj prywatnych danych do repo.
 Artefakty, logi i PR są publiczne.
 
 Publikacja automatycznie scala gotowy PR po sprawdzeniach, bez trybu admin.

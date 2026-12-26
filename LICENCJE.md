@@ -12,7 +12,7 @@ Stan na 26 grudnia 2026 r. dla wersji 0.1.0 po [#5](https://github.com/devTomasz
 
 ## Zależności aplikacji
 
-Wykaz obejmuje wszystkie zewnętrzne pakiety z [uv.lock](uv.lock). Linki prowadzą do konkretnych wydań. Licencje główne ustalono z METADATA oraz plików licencyjnych instalacji na Linux x86-64, Python 3.12. Dla Jinja2 i itsdangerous potwierdzono trzy klauzule w LICENSE.txt. Licencje składników wewnętrznych wymagają osobnego sprawdzenia dla każdej platformy.
+Wykaz obejmuje również testowy pakiet DuckDB. Zawiera wszystkie zewnętrzne pakiety z [uv.lock](uv.lock). Linki prowadzą do konkretnych wydań. Licencje główne ustalono z METADATA oraz plików licencyjnych instalacji na Linux x86-64, Python 3.12. Dla Jinja2 i itsdangerous potwierdzono trzy klauzule w LICENSE.txt. Licencje składników wewnętrznych wymagają osobnego sprawdzenia dla każdej platformy.
 
 | Pakiet | Wersja | Licencja główna |
 |---|---|---|
@@ -23,6 +23,7 @@ Wykaz obejmuje wszystkie zewnętrzne pakiety z [uv.lock](uv.lock). Linki prowadz
 | [certifi](https://pypi.org/project/certifi/2026.11.20/) | 2026.11.20 | MPL-2.0 |
 | [charset-normalizer](https://pypi.org/project/charset-normalizer/3.5.3/) | 3.5.3 | MIT |
 | [click](https://pypi.org/project/click/8.5.1/) | 8.5.1 | BSD-3-Clause |
+| [duckdb](https://pypi.org/project/duckdb/2.0.1/) | 2.0.1 | MIT |
 | [h11](https://pypi.org/project/h11/0.16.0/) | 0.16.0 | MIT |
 | [idna](https://pypi.org/project/idna/3.22/) | 3.22 | BSD-3-Clause |
 | [itsdangerous](https://pypi.org/project/itsdangerous/2.2.0/) | 2.2.0 | BSD-3-Clause |
@@ -85,6 +86,6 @@ Do oceny można użyć [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5
 
 ## Kontrola przed wydaniem
 
-1. Po każdej zmianie zależności uruchomić `uv sync --locked` oraz `uv run --offline --locked python -m unittest discover -s tests`. Test porównuje nazwy i wersje. Treść licencji sprawdzić ręcznie w nowych artefaktach.
+1. Po każdej zmianie zależności uruchomić `uv sync --locked` oraz `uv run --offline --locked python scripts/run_offline.py`. Test porównuje nazwy i wersje. Treść licencji sprawdzić ręcznie w nowych artefaktach.
 2. Dla każdej nowej biblioteki, usługi, wersji modelu lub zbioru danych zapisać źródło, wersję, warunki, noty i zakres zgody. Dotyczy to również planowanych narzędzi z [architektury](ARCHITEKTURA.md).
 3. Zbudować listę plików wydania i sprawdzić ją względem tabel powyżej. Wstrzymać publikację paczki, jeśli brakuje potwierdzenia praw, wymaganych not lub źródeł. Ten dokument nie nadaje licencji projektowi.
