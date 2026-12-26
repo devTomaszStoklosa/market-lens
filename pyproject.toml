@@ -6,3 +6,8 @@ dependencies = [
     "pydantic-settings>=2.7,<3",
     "streamlit>=1.69,<2",
 ]
+
+[dependency-groups]
+dev = [
+    "duckdb>=2.0.1",
+]
